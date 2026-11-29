@@ -8,10 +8,10 @@ Language : Python and Arduino C++
 
 # Project discription
 This project is for collecting real-time temperature and humidity data from DHT 11 sensor using Arduino mega2560.  the Arduino sends the data from serial communication and the python script running on a PC,
-logs the data into csv files with current date and time. Each data is collected with the frequency of 10s time period.
+logs the data into csv files with current date and time. Each data is collected with the frequency of 20s time period.
 
 # files in the project
-1)" dhtSensorCode.ino "
+1)" dht11SensorCode.ino "
   Arduino code does:
   - reads humidity and temperature from DHT11 sensor
   - sends the data via serial communication
@@ -25,7 +25,7 @@ logs the data into csv files with current date and time. Each data is collected 
 3) " dataanalysis.py"
    - Uses pandas, numpy and matplotlib to analyse the data.
 
-   - Loads hourly datasets for 15 August to 15 September 2026 of both Arduino and Meteostat. ("averaged data.csv") and the Meteostat data for station 11520 Praha-Libus ("meteostat_aug15-sep15.csv")
+   - Loads hourly datasets for 15 August to 15 September 2026 of both Arduino and Meteostat. ("averaged data.csv") and the Meteostat data for station 11520 Praha-Libus ("meteostat_aug15_sep15.csv")
 
 4)  Converts the date and time columns to DateTime ad merges the two datasets on matching hours (768) hours.
 
@@ -62,14 +62,14 @@ logs the data into csv files with current date and time. Each data is collected 
     pip install pyserial
 
   # for dataanalysis
-   pip install pandas,matplotlib
+   pip install pandas numpy matplotlib
 
 ## Dataset
 
-The `data/` folder contains temperature and humidity measurements
+"averaged data.csv" is the collected and averaged data from Arduino where as "meteostat_aug15_sep15.csv" is the data from Meteostat website.
 collected using the DHT11 sensor as part of the environmental monitoring system.
 
-where as "averaged_data.csv" and "meteostat_aug15-sep15.csv" can be used for the data analysis
+where as "averaged data.csv" and "meteostat_aug15_sep15.csv" can be used for the data analysis
 
 
 ### Sensor Information
