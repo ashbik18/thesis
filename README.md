@@ -66,10 +66,9 @@ logs the data into csv files with current date and time. Each data is collected 
 
 ## Dataset
 
-"averaged data.csv" is the collected and averaged data from Arduino where as "meteostat_aug15_sep15.csv" is the data from Meteostat website.
-collected using the DHT11 sensor as part of the environmental monitoring system.
+The raw file "dht11_data_aug15_sep15.csv" is the raw reading collected from dht11 sensor, one row every 20 second.
 
-where as "averaged data.csv" and "meteostat_aug15_sep15.csv" can be used for the data analysis
+"averaged data.csv" is the collected and averaged data from Arduino where as "meteostat_aug15_sep15.csv" is an houlry reference data from Meteostat, station 11520, which can be used for the data analysis
 
 
 ### Sensor Information
