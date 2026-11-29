@@ -12,7 +12,7 @@ with open('dht11_data.csv', 'w', newline='') as file:
     while True:
         line = ser.readline().decode('utf-8').strip()
 
-        if not line:
+        if "," not line:
             continue
 
         humidity, temperature = line.split(',')
