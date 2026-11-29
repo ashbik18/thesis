@@ -2,8 +2,8 @@ import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
 
-df_collected = pd.read_csv(r"C:\Users\Bikas-Pc\Desktop\data from aug15 to sep 15\averaged data.csv")
-df_website = pd.read_csv(r"C:\Users\Bikas-Pc\Desktop\data from aug15 to sep 15\meteostat_aug15_sep15.csv")
+df_collected = pd.read_csv("averaged data.csv")
+df_website = pd.read_csv("meteostat_aug15_sep15.csv")
 
 #making datetime columns:
 df_collected["DateTime"] = pd.to_datetime(df_collected["Date"] + " " + df_collected["Time"])
