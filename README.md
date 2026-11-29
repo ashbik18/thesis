@@ -27,14 +27,14 @@ logs the data into csv files with current date and time. Each data is collected 
 
    - Loads hourly datasets for 15 August to 15 September 2026 of both Arduino and Meteostat. ("averaged data.csv") and the Meteostat data for station 11520 Praha-Libus ("meteostat_aug15_sep15.csv")
 
-4)  Converts the date and time columns to DateTime ad merges the two datasets on matching hours (768) hours.
+4)  Converts the date and time columns to DateTime and merges the two datasets on matching hours (768) hours.
 
-   -Calculates descriptive statistics and the correlation matrix of all for variables.
+   -Calculates descriptive statistics and the correlation matrix of all four variables.
 
    - Error analysis: bias, mean absolute error (MAE) and root mean square error (RMSE) of the Arduino values minus the Meteostat values.
    - Plots temperature and humidity from both sources over time.
    - Impact analysis high temperature events 30 C and Thom's discomfort index with comfort classes.
-   - Anomaly detection: the three-sigma rule on then error (an hour is an anomaly when its error is more than 3 standard deviations from the mean error). 
+   - Anomaly detection: the three-sigma rule on the error (an hour is an anomaly when its error is more than 3 standard deviations from the mean error). 
 
 
 
