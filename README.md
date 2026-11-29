@@ -83,10 +83,6 @@ The raw file "dht11_data_aug15_sep15.csv" is the raw reading collected from dht1
 - Data format: CSV
 - Timestamp: Recorded at the time of measurement
 
-### File Description
-Each CSV file represents an individual measurement session recorded by the
-system. The files contain time-series data used for analysis and visualization
-in this thesis.
 
 ### Reproducibility
 The raw data can be reproduced by running the Arduino and Python scripts
