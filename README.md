@@ -7,7 +7,7 @@ Project : Thesis
 Language : Python and Arduino C++
 
 # Project discription
-This project is for collecting real-time temperature and humidity data from DHT 11 sensor using arduino mega2560.  the arduino sends the data from serial communication and the python script running on a pc,
+This project is for collecting real-time temperature and humidity data from DHT 11 sensor using Arduino mega2560.  the Arduino sends the data from serial communication and the python script running on a PC,
 logs the data into csv files with current date and time. Each data is collected with the frequency of 10s time period.
 
 # files in the project
@@ -15,25 +15,28 @@ logs the data into csv files with current date and time. Each data is collected 
   Arduino code does:
   - reads humidity and temperature from DHT11 sensor
   - sends the data via serial communication
-  - outputs data every 10 second
+  - outputs data every 20 second
 
 2) " env_mont.py"
    Python code does:
-   - Reads serial data from COM3 (port can be changed, depending on the port arduino is connected).
+   - Reads serial data from COM3 (port can be changed, depending on the port Arduino is connected).
    - adds date and time
    - stores data into csv files.
 3) " dataanalysis.py"
-   -The code imports pandas, matplotlib, and seaborn to perform environmental data analysis.
+   - Uses pandas, numpy and matplotlib to analyse the data.
 
-   -It loads temperature and humidity data from two sources: the Arduino-collected dataset and a weather website dataset.
+   - Loads hourly datasets for 15 August to 15 September 2026 of both Arduino and Meteostat. ("averaged data.csv") and the Meteostat data for station 11520 Praha-Libus ("meteostat_aug15-sep15.csv")
 
-   -The datasets are cleaned, converted to datetime format, and merged based on time to enable direct comparison.
+4)  Converts the date and time columns to DateTime ad merges the two datasets on matching hours (768) hours.
 
-   -Descriptive statistics and graphs are generated to compare temperature and humidity values from both sources.
+   -Calculates descriptive statistics and the correlation matrix of all for variables.
 
-   -Correlation analysis and a heatmap are used to evaluate the relationship between collected and website data.
+   - Error analysis: bias, mean absolute error (MAE) and root mean square error (RMSE) of the Arduino values minus the Meteostat values.
+   - Plots temperature and humidity from both sources over time.
+   - Impact analysis high temperature events 30 C and Thom's discomfort index with comfort classes.
+   - Anomaly detection: the three-sigma rule on then error (an hour is an anomaly when its error is more than 3 standard deviations from the mean error). 
 
-The script also performs anomaly detection and threshold analysis to identify unusual values and high temperature or humidity events.
+
 
 # Hardware requirements
 - Arduino mega2560
@@ -59,14 +62,14 @@ The script also performs anomaly detection and threshold analysis to identify un
     pip install pyserial
 
   # for dataanalysis
-   pip install pandas,matplotlib,seaborn
+   pip install pandas,matplotlib
 
 ## Dataset
 
 The `data/` folder contains temperature and humidity measurements
 collected using the DHT11 sensor as part of the environmental monitoring system.
 
-where as export and merged_data can be used for the data analysis
+where as "averaged_data.csv" and "meteostat_aug15-sep15.csv" can be used for the data analysis
 
 
 ### Sensor Information
@@ -77,7 +80,7 @@ where as export and merged_data can be used for the data analysis
 - Measurement environment: outdoor (Prague)
 
 ### Sampling Details
-- Sampling interval: 10 seconds
+- Sampling interval: 20 seconds
 - Data format: CSV
 - Timestamp: Recorded at the time of measurement
 
